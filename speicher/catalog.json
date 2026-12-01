@@ -944,6 +944,142 @@
 "lvl": 7
 },
 {
+"id": "gl-retro-carey",
+"slot": "glasses",
+"name": "Gafas retro de carey",
+"price": 220,
+"kind": "frame",
+"shape": "browline",
+"color": "carey",
+"metal": "#c9a24a"
+},
+{
+"id": "gl-retro-negro",
+"slot": "glasses",
+"name": "Gafas retro negras",
+"price": 180,
+"kind": "frame",
+"shape": "browline",
+"color": "#1d1d22",
+"metal": "#b8bcc4",
+"edge": "#000"
+},
+{
+"id": "gl-retro-rojo",
+"slot": "glasses",
+"name": "Gafas retro rojas",
+"price": 180,
+"kind": "frame",
+"shape": "browline",
+"color": "#a8142c",
+"metal": "#c9a24a",
+"edge": "#5a0010"
+},
+{
+"id": "gl-redondas-oro",
+"slot": "glasses",
+"name": "Gafas redondas doradas",
+"price": 150,
+"kind": "frame",
+"shape": "round",
+"thin": true,
+"metal": "#d4a93a"
+},
+{
+"id": "gl-redondas-carey",
+"slot": "glasses",
+"name": "Gafas redondas de carey",
+"price": 180,
+"kind": "frame",
+"shape": "round",
+"color": "carey"
+},
+{
+"id": "gl-pasta",
+"slot": "glasses",
+"name": "Gafas de pasta negras",
+"price": 120,
+"kind": "frame",
+"shape": "rect",
+"color": "#141416"
+},
+{
+"id": "gl-transp",
+"slot": "glasses",
+"name": "Gafas transparentes",
+"price": 140,
+"kind": "frame",
+"shape": "rect",
+"color": "rgba(220,235,255,.75)",
+"thick": 3
+},
+{
+"id": "gl-azul",
+"slot": "glasses",
+"name": "Gafas azules",
+"price": 130,
+"kind": "frame",
+"shape": "rect",
+"color": "#2a6ad8",
+"thick": 3
+},
+{
+"id": "gl-gato-negro",
+"slot": "glasses",
+"name": "Gafas ojo de gato negras",
+"price": 160,
+"kind": "frame",
+"shape": "cateye",
+"color": "#141416"
+},
+{
+"id": "gl-gato-rosa",
+"slot": "glasses",
+"name": "Gafas ojo de gato rosas",
+"price": 160,
+"kind": "frame",
+"shape": "cateye",
+"color": "#ff5fa8"
+},
+{
+"id": "gl-aviador",
+"slot": "glasses",
+"name": "Gafas de aviador",
+"price": 200,
+"kind": "frame",
+"shape": "aviator",
+"metal": "#d4a93a"
+},
+{
+"id": "gl-aviador-sol",
+"slot": "glasses",
+"name": "Gafas de sol de aviador 😎",
+"price": 250,
+"kind": "frame",
+"shape": "aviator",
+"metal": "#d4a93a",
+"tint": "rgba(40,70,40,.8)"
+},
+{
+"id": "gl-hex",
+"slot": "glasses",
+"name": "Gafas hexagonales",
+"price": 170,
+"kind": "frame",
+"shape": "hex",
+"metal": "#b8bcc4"
+},
+{
+"id": "gl-deporte",
+"slot": "glasses",
+"name": "Gafas de sol deportivas 🌈",
+"price": 280,
+"kind": "frame",
+"shape": "sport",
+"color": "#1d1d22",
+"tint": "mirror"
+},
+{
 "id": "gl-3d",
 "slot": "glasses",
 "name": "Gafas 3D",
