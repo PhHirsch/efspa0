@@ -1404,6 +1404,19 @@
 "shoulder": "#14161c"
 },
 {
+"id": "top-club-mex",
+"slot": "top",
+"name": "Camiseta de México ⚽",
+"price": 200,
+"kind": "club",
+"color": "#006847",
+"trim": "#fff",
+"collar": "#ce1126",
+"numc": "#fff",
+"shoulder": "#fff",
+"unit": 7
+},
+{
 "id": "hat-reno",
 "slot": "hat",
 "name": "Cuernos de reno 🦌",
