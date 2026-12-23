@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>El Duende de las Erratas · Los Juegos del Ciervo</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#3b2a5a 0%,#120c1e 70%);--panel:#1f1730;--txt:#f6f0ff;--muted:#bfaedb;--line:#463765;--btn:#2b2043;--accent:#ffc83d;--accentTxt:#2a1c00;--accent2:#ffe08a;--bubble:#2d2245;--input:#150f22;--ok:#7be59a;--bad:#ff8a8a}
+  .press{position:relative;height:150px;overflow:hidden;background:linear-gradient(#5b4a86 0%,#3a2d5c 70%,#2a2044 70%)}
+  .press .pg{position:absolute;bottom:16px;width:76px;height:98px;background:#fffdf4;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.45);padding:9px;transition:transform .5s} .press .pg i{display:block;height:5px;background:#c9c2b4;margin:6px 0;border-radius:3px} .press .pg.bad i:nth-child(2n){background:#e0566a} .press .pg.done{transform:translateY(-8px)} .press .pg.done::after{content:"✔";position:absolute;right:4px;bottom:0;font-size:30px;color:#2f9a55;font-weight:900}
+  .press .gr{position:absolute;bottom:14px;font-size:58px;transition:left .8s}
+  .hud{display:flex;justify-content:space-between;padding:8px 12px;font-size:14px;color:var(--accent2)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=21"></script>
+<script src="juego.js?v=9"></script>
+<script>
+const CFG = {
+ "id": "erratas-u3",
+ "key": "efspa0-erratas-u3",
+ "icon": "👺",
+ "title": "El Duende de las Erratas",
+ "topic": "Encontrar errores",
+ "time": "ca. 10 minutos",
+ "goLabel": "¡Vamos!",
+ "intro": "<p>Esta noche un duende ha entrado en el ordenador del instituto. Ha cambiado palabras en el periódico escolar, ¡y se imprime en diez minutos! Encuentra todos los errores.</p><div class=\"de\">Ein Kobold hat in der Schülerzeitung Wörter verändert. Finde alle Fehler, bevor sie gedruckt wird!</div>",
+ "outro": "<div style=\"font-size:56px\">📰🎉</div><h1>¡El periódico está perfecto!</h1><p>El Duende se va: «¡La próxima vez escondo mejor los errores!»</p>",
+ "stages": [
+  {
+   "label": "Página 1",
+   "title": "Texto 1: Mi barrio",
+   "intro": "<p>hay · está · están. El Duende ha cambiado algunas palabras de este texto. <span class=\"de\">– Der Kobold hat 4 Stellen verändert. Tippe alle falschen Stellen an und prüfe dann.</span></p>",
+   "go": "🔍 ¡A buscar!",
+   "tasks": [
+    {
+     "t": "fixtext",
+     "text": "¡Hola! Vivo en Chamberí. En mi barrio {están|hay|muchos + Nomen → hay} muchos bares. La estación de metro {es|está|Wo? → está} en la calle de Fuencarral. También {está|hay|un / una → hay} un parque. Los cafés {está|están|los cafés = Mehrzahl → están} en la plaza.",
+     "task": "Toca los 4 errores.",
+     "taskDe": "Tippe alle Fehler an.",
+     "pista": "<b>hay</b> + un/una, muchos oder Zahl. <b>está / están</b> + el/la/los/las: Wo ist etwas?"
+    }
+   ]
+  },
+  {
+   "label": "Página 2",
+   "title": "Texto 2: Mi piso",
+   "intro": "<p>Adjetivos. El Duende ha cambiado algunas palabras de este texto. <span class=\"de\">– Der Kobold hat 5 Stellen verändert. Tippe alle falschen Stellen an und prüfe dann.</span></p>",
+   "go": "🔍 ¡A buscar!",
+   "tasks": [
+    {
+     "t": "fixtext",
+     "text": "Mi piso es {pequeña|pequeño|el piso → pequeño}, pero muy bonito. La cocina es {moderno|moderna|la cocina → moderna} y las paredes son {blancos|blancas|las paredes → blancas}. En mi habitación hay {mucho|muchas|las plantas → muchas} plantas. Los armarios son {gris|grises|Mehrzahl → grises}.",
+     "task": "Toca los 5 errores.",
+     "taskDe": "Tippe alle Fehler an.",
+     "pista": "Das Adjektiv richtet sich nach dem Nomen: el → -o, la → -a, Mehrzahl → -s oder -es."
+    }
+   ]
+  },
+  {
+   "label": "Página 3",
+   "title": "Texto 3: Mi familia",
+   "intro": "<p>Verbos y posesivos. El Duende ha cambiado algunas palabras de este texto. <span class=\"de\">– Der Kobold hat 5 Stellen verändert. Tippe alle falschen Stellen an und prüfe dann.</span></p>",
+   "go": "🔍 ¡A buscar!",
+   "tasks": [
+    {
+     "t": "fixtext",
+     "text": "Me llamo Dani y {tiene|tengo|yo → tengo} una hermana. {Mi|Mis|padres = Mehrzahl → mis} padres trabajan en un restaurante. Nosotros {hablan|hablamos|nosotros → -amos} español y alemán. Lucía y {su|sus|amigas = Mehrzahl → sus} amigas estudian en Madrid. ¿Y tú? ¿Dónde {vivo|vives|tú → vives}?",
+     "task": "Toca los 5 errores.",
+     "taskDe": "Tippe alle Fehler an.",
+     "pista": "Schau, <b>wer</b> etwas tut: yo -o, tú -as/-es, nosotros -amos/-imos. mis, tus, sus stehen vor Mehrzahl."
+    }
+   ]
+  },
+  {
+   "label": "Final",
+   "title": "Las palabras perdidas",
+   "intro": "<p>El Duende ha robado una palabra de cada frase. ¿Dónde va?</p><div class=\"de\">Aus jedem Satz fehlt etwas. Tippe die Lücke an, in die es gehört.</div>",
+   "go": "▶",
+   "tasks": [
+    {
+     "t": "gap",
+     "w": "no",
+     "s": "Yo tengo hermanos.",
+     "a": [
+      1
+     ],
+     "hint": "no steht direkt vor dem Verb: Yo no tengo …"
+    },
+    {
+     "t": "gap",
+     "w": "muy",
+     "s": "La cocina es moderna.",
+     "a": [
+      3
+     ],
+     "hint": "muy steht vor dem Adjektiv."
+    },
+    {
+     "t": "gap",
+     "w": "de",
+     "s": "Las cajas están encima la mesa.",
+     "a": [
+      4
+     ],
+     "hint": "encima de …"
+    },
+    {
+     "t": "gap",
+     "w": "en",
+     "s": "Vivo Madrid con mi familia.",
+     "a": [
+      1
+     ],
+     "hint": "vivir en + Ort"
+    },
+    {
+     "t": "gap",
+     "w": "muchos",
+     "s": "En el barrio hay parques.",
+     "a": [
+      4
+     ],
+     "hint": "mucho/-a/-os/-as steht vor dem Nomen."
+    }
+   ]
+  }
+ ]
+};
+CFG.scene = S => { const n = CFG.stages.length, d = S.done ? n : S.stage;
+  return `<div class="press">${CFG.stages.map((x, i) => `<div class="pg ${i < d ? "done" : "bad"}" style="left:${6 + i * 19}%"><i></i><i></i><i></i><i></i><i></i></div>`).join("")}<div class="gr" style="left:${S.done ? 104 : 12 + d * 19}%">👺</div></div><div class="hud"><span>📰 El periódico del insti</span><span>${d} / ${n} ✔</span></div>`; };
+JUEGO.start(CFG);
+</script>
+</body>
+</html>
