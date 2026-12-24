@@ -245,20 +245,20 @@ window.VOCAB = window.VOCAB || {}; window.COVERS = window.COVERS || {};
 const HOY = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get("hoy")) || new Date().toLocaleDateString("sv-SE", {timeZone:"Europe/Berlin"});
 const GRAMMAR = [
   {id:"erratas-u3", unit:"u3", icon:"👺", file:"erratas.html", topic:"Encontrar errores · repaso", name:"El Duende de las Erratas", info:"Un duende ha cambiado palabras en el periódico del insti. ¡Encuentra todos los errores antes de imprimir!", accent:"#ffc83d", color:"linear-gradient(135deg,#2a1c4a,#a07a2a)", isNew:true},
-  {id:"numeros", unit:"u1", file:"mision-marte.html", icon:"🚀", topic:"Los números 0–100", name:"Misión Marte", info:"Vuela a Marte: cuenta atrás, códigos y combustible – ¡solo con números en español!", color:"linear-gradient(135deg,#1a1540,#c4421c)", accent:"#ff6b3d", isNew:true},
-  {id:"pronombres", unit:"u2", file:"zombis-madrid.html", icon:"🧟", topic:"yo, tú… · ser · verbos en -ar", name:"Doblaje: ¡Zombis en Madrid!", info:"Doblas una película de zombis: pronombres, ser y verbos en -ar – ¡y por qué el pronombre casi siempre desaparece!", color:"linear-gradient(135deg,#1d2a12,#6a9a2a)", accent:"#9be33a", isNew:true},
-  {id:"posesivos", unit:"u2", file:"los-lopez.html", icon:"📱", topic:"mi · tu · su", name:"Los López – una familia de YouTube", info:"Edita el canal de Lucía: subtítulos, comentarios de fans y un artículo – con mi/mis, tu/tus, su/sus.", color:"linear-gradient(135deg,#3a0d14,#ff3b4e)", accent:"#ffd23a", isNew:true},
-  {id:"tener-no", unit:"u2", file:"robo-movil.html", icon:"🕵️", topic:"tener · no · palabras interrogativas", name:"El robo del móvil", info:"¿Quién tiene el móvil de Sara? Interroga a 6 sospechosos y resuelve el caso.", color:"linear-gradient(135deg,#2a2010,#a07a2a)", accent:"#e8c34a", isNew:true},
-  {id:"conectores", unit:"u2", file:"sos-isla.html", icon:"🏝️", topic:"y · pero · también · con · ¿?", name:"SOS desde una isla", info:"Chatea con Inés, sola en una isla, y llama al helicóptero – con frases y conectores.", color:"linear-gradient(135deg,#0c3a4a,#2ab0a0)", accent:"#2ee6c5", isNew:true},
+  {id:"numeros", unit:"u1", file:"mision-marte.html", icon:"🚀", topic:"Los números 0–100", name:"Misión Marte", info:"Vuela a Marte: cuenta atrás, códigos y combustible – ¡solo con números en español!", color:"linear-gradient(135deg,#1a1540,#c4421c)", accent:"#ff6b3d"},
+  {id:"pronombres", unit:"u2", file:"zombis-madrid.html", icon:"🧟", topic:"yo, tú… · ser · verbos en -ar", name:"Doblaje: ¡Zombis en Madrid!", info:"Doblas una película de zombis: pronombres, ser y verbos en -ar – ¡y por qué el pronombre casi siempre desaparece!", color:"linear-gradient(135deg,#1d2a12,#6a9a2a)", accent:"#9be33a"},
+  {id:"posesivos", unit:"u2", file:"los-lopez.html", icon:"📱", topic:"mi · tu · su", name:"Los López – una familia de YouTube", info:"Edita el canal de Lucía: subtítulos, comentarios de fans y un artículo – con mi/mis, tu/tus, su/sus.", color:"linear-gradient(135deg,#3a0d14,#ff3b4e)", accent:"#ffd23a"},
+  {id:"tener-no", unit:"u2", file:"robo-movil.html", icon:"🕵️", topic:"tener · no · palabras interrogativas", name:"El robo del móvil", info:"¿Quién tiene el móvil de Sara? Interroga a 6 sospechosos y resuelve el caso.", color:"linear-gradient(135deg,#2a2010,#a07a2a)", accent:"#e8c34a"},
+  {id:"conectores", unit:"u2", file:"sos-isla.html", icon:"🏝️", topic:"y · pero · también · con · ¿?", name:"SOS desde una isla", info:"Chatea con Inés, sola en una isla, y llama al helicóptero – con frases y conectores.", color:"linear-gradient(135deg,#0c3a4a,#2ab0a0)", accent:"#2ee6c5"},
   {id:"hay-estar", unit:"u3", file:"mision-barrio.html", icon:"🗺️", topic:"hay · está / están", name:"Misión Barrio", info:"Descubre Chamberí (Madrid) y encuentra el Café Azul.", color:"linear-gradient(135deg,#5a3a18,#b8742a)"},
   {id:"mucho-poco", unit:"u3", file:"simbarrio.html", icon:"🏗️", topic:"mucho / poco · la ciudad", name:"SimBarrio", info:"Construye un barrio nuevo para Villaluna.", color:"linear-gradient(135deg,#124a5a,#2a9a7a)"},
   /* Bloque B – noch ausgeblendet, erst freischalten, wenn der Kurs so weit ist:
   {id:"ir-camino", unit:"u3", file:"gymkhana-madrid.html", icon:"🧭", topic:"Bloque B · ir · a + el = al · el camino", name:"Gymkhana por Madrid", info:"Sigue el camino por el centro de Madrid: ir, al, ser/estar/hay. ¡El premio: chocolate con churros!", color:"linear-gradient(135deg,#5a1414,#c0392b)", accent:"#ffcf3a", isNew:true},
   */
-  {id:"adjetivos", unit:"u3", file:"reformas-locas.html", icon:"🛠️", topic:"Los adjetivos", name:"¡Reformas Locas!", info:"Reforma un piso en Chamberí en 9 capítulos – solo con adjetivos correctos. ¡Misión larga (ca. 45 min)!", color:"linear-gradient(135deg,#0f4a44,#2aa08a)", accent:"#ffb02e", isNew:true},
+  {id:"adjetivos", unit:"u3", file:"reformas-locas.html", icon:"🛠️", topic:"Los adjetivos", name:"¡Reformas Locas!", info:"Reforma un piso en Chamberí en 9 capítulos – solo con adjetivos correctos. ¡Misión larga (ca. 45 min)!", color:"linear-gradient(135deg,#0f4a44,#2aa08a)", accent:"#ffb02e"},
   {id:"verbos-cafe", unit:"u3", file:"cafe-robot.html", icon:"🤖", topic:"Verbos en presente", name:"Café Robot", info:"Repara el robot con verbos correctos.", color:"linear-gradient(135deg,#5a1e3a,#c0407a)"},
-  {id:"estar", unit:"u3", file:"donde-esta-pelusa.html", icon:"🐱", topic:"estar · ¿dónde?", name:"¿Dónde está Pelusa?", info:"La gata de Lucía no está. Busca a Pelusa en el piso nuevo – con estar, encima de, debajo de …", color:"linear-gradient(135deg,#4a1e4a,#c0508a)", from:"2026-12-04"},
-  {id:"ser-estar-hay", unit:"u3", file:"agencia-ciervo.html", icon:"🏠", topic:"ser · estar · hay", name:"Agencia Ciervo", info:"Trabajas en una agencia de pisos en Chamberí: anuncios con es, hay y está. ¡Alquila cuatro pisos!", color:"linear-gradient(135deg,#0e4a40,#2aa88a)", from:"2026-12-04"},
+  {id:"estar", unit:"u3", file:"donde-esta-pelusa.html", icon:"🐱", topic:"estar · ¿dónde?", name:"¿Dónde está Pelusa?", info:"La gata de Lucía no está. Busca a Pelusa en el piso nuevo – con estar, encima de, debajo de …", color:"linear-gradient(135deg,#4a1e4a,#c0508a)", from:"2026-12-04", isNew:true},
+  {id:"ser-estar-hay", unit:"u3", file:"agencia-ciervo.html", icon:"🏠", topic:"ser · estar · hay", name:"Agencia Ciervo", info:"Trabajas en una agencia de pisos en Chamberí: anuncios con es, hay y está. ¡Alquila cuatro pisos!", color:"linear-gradient(135deg,#0e4a40,#2aa88a)", from:"2026-12-04", isNew:true},
   {id:"ser-estar", unit:"u3", file:"tren-nocturno.html", icon:"🚂", topic:"BONUS · ser · estar", name:"El tren nocturno a Granada", info:"⭐ Bonus – am besten als letztes Spiel. Paso a paso: descubre cuándo se usa ser y cuándo estar.", color:"linear-gradient(135deg,#1e1650,#5a3cb0)"}
 ].filter(g => !g.from || HOY >= g.from);
 /* Überschriften der Units ohne Vokabeldatei (Schlüssel wie GRAMMAR.unit) */
@@ -715,6 +715,8 @@ const TOUR = [
   {sel:".nav", t:"TAQUILLA, TIENDA Y TROFEOS", p:"<b>Tienda</b>: compra ropa, sombreros, mascotas y efectos locos. <b>Taquilla</b>: cambia tu look. <b>Trofeos</b>: tus insignias y el top 3 de cada juego.", de:"In der Tienda kaufst du, in der Taquilla ziehst du dich um, bei Trofeos siehst du Abzeichen und Bestenlisten."},
   {sel:".nav button[data-n='home']", t:"MI CASA", p:"¡Construye tu propia casa! Tus <b>estrellas</b> la hacen más grande: tienda de campaña → cabaña → casa → villa → mansión. Con <b>monedas</b> eliges paredes, tejado, ventanas y jardín. También puedes visitar las casas de tus compañeros en <b>la ciudad</b>.", de:"Sterne lassen dein Haus wachsen, mit Münzen gestaltest du es. Du kannst auch die Häuser der anderen besuchen."},
   {sel:".strip .card[data-id='review']", t:"CAJA DE ERRORES", p:"Después de un jefe de vocabulario, las palabras que tenías mal van a tu <b>caja de errores</b>. ¡Derrota al Monstruo de los Errores y las palabras desaparecen!", de:"Wörter, die du falsch hattest, landen in deiner Fehler-Kiste. Wenn du sie richtig hast, verschwinden sie wieder."},
+  {sel:"#vt", t:"MAPA DE AVENTURA", p:"Cambia al <b>mapa</b> y viaja de unidad en unidad: de las Islas del ¡Hola! hasta Madrid. ¡Al final de cada unidad te espera un <b>jefe final</b>!", de:"Auf der Karte reist du Unidad für Unidad weiter. Am Ende jeder Unidad wartet ein Endgegner."},
+  {sel:"#meta", t:"LA PLAZA DEL CURSO", p:"¡Jugáis <b>juntos</b>! Todas las monedas del curso construyen vuestra plaza.", de:"Alle Münzen des Kurses bauen gemeinsam an eurem Platz."},
   {sel:null, t:"¡UNA COSA MÁS!", p:"En un iPad del cole, pulsa siempre <b>Salir</b> al terminar. ¡Y ahora – a jugar! 🎮", de:"Auf Schul-iPads am Ende immer abmelden! Viel Spaß!"}
 ];
 let TI = 0;
@@ -750,7 +752,7 @@ function tourStep(){
 /* ===== Start ===== */
 (function(){
   let pre = null; try{ pre = sessionStorage.getItem("efspa0sel"); }catch(e){}
-  const START = "adjetivos"; /* Spiel, das beim Öffnen zuerst ausgewählt ist */
+  const START = "erratas-u3"; /* Spiel, das beim Öffnen zuerst ausgewählt ist */
   SEL = ALL.find(g => g.id === pre) || ALL.find(g => g.id === START) || ALL.find(g => g.isNew) || ALL[0];
   render(); setBg(SEL);
   if (E8.online()) E8.api("scores",{}).then(r => { if (r.ok) { SCORES = r.scores; feat(); if (state()) hero(); } });
