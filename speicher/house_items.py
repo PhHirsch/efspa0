@@ -10,6 +10,7 @@ add("g-weser", "ground", "Weser riverside", 150, kind="weser", color="#73b052")
 add("g-beach", "ground", "Beach", 200, kind="beach", color="#ecd79a")
 add("g-snow", "ground", "Snow", 120, kind="snow", color="#f4f8fc", months=[12, 1, 2])
 add("g-autumn", "ground", "Autumn leaves", 100, kind="autumn", color="#b8913f", months=[10, 11])
+add("g-garden", "ground", "Garden with paths", 120, kind="garden", color="#7fbf58", es="Jardín con caminos")
 add("g-desert", "ground", "Desert", 180, kind="desert", color="#e2bd78")
 add("g-moon", "ground", "Moon surface 🌙", 700, lvl=5, kind="moon", color="#b9bcc6")
 add("g-candy", "ground", "Candy land 🍭", 800, lvl=6, kind="candy", color="#f7a8cf")
@@ -107,6 +108,7 @@ add("y-xmas", "yard", "Christmas tree 🎄", 150, kind="xmas", months=[12, 1])
 add("y-snowman", "yard", "Snowman ⛄", 100, kind="snowman", months=[12, 1, 2])
 add("y-pumpkins", "yard", "Pumpkins 🎃", 100, kind="pumpkins", months=[10, 11])
 add("y-eggs", "yard", "Easter eggs 🐣", 100, kind="eggs", months=[3, 4])
+add("y-scarecrow", "yard", "Scarecrow", 120, kind="scarecrow", es="Espantapájaros")
 add("y-dino", "yard", "Dinosaur statue 🦖", 700, lvl=6, kind="dino")
 add("y-ufo", "yard", "Landed UFO 🛸", 1000, lvl=7, kind="ufo")
 add("y-rocket", "yard", "Rocket 🚀", 1500, lvl=9, stars=50, kind="rocket")
@@ -127,11 +129,11 @@ add("y-piramide", "yard", "Pirámide maya", 500, unit=7, kind="piramide", es="Pi
 add("y-cactus", "yard", "Cactus", 250, unit=7, kind="cactus", es="Cactus")
 add("y-perchero", "yard", "Perchero", 300, unit=8, kind="perchero", es="Perchero")
 
-HSLOTS = ["ground", "wall", "wcolor", "roof", "rcolor", "window", "door", "roofx", "roofx2", "fence", "yard1", "yard2", "yard3", "yard4"]
+HSLOTS = ["ground", "wall", "wcolor", "roof", "rcolor", "window", "door", "roofx", "roofx2", "fence", "yard1", "yard2", "yard3", "yard4", "yard5", "yard6"]
 HDEFAULT = {"ground": "g-grass", "wall": "w-plaster", "wcolor": "wc-cream", "roof": "r-gable", "rcolor": "rc-red", "window": "win-classic",
-            "door": "d-wood", "roofx": "rx-none", "roofx2": "rx-none", "fence": "f-none", "yard1": "y-none", "yard2": "y-none", "yard3": "y-none", "yard4": "y-none"}
+            "door": "d-wood", "roofx": "rx-none", "roofx2": "rx-none", "fence": "f-none", "yard1": "y-none", "yard2": "y-none", "yard3": "y-none", "yard4": "y-none", "yard5": "y-none", "yard6": "y-none"}
 STAGES = [0, 5, 12, 20, 30, 45, 65]          # Sterne für Zelt, Hütte, Häuschen, Haus, großes Haus, Villa, Anwesen
-YARD_STAGE = {"yard1": 1, "yard2": 2, "yard3": 4, "yard4": 5}
+YARD_STAGE = {"yard1": 1, "yard2": 2, "yard3": 4, "yard4": 5, "yard5": 3, "yard6": 6}
 
 ES = {'Green grass': 'Césped verde', 'Flower meadow': 'Prado de flores', 'Weser riverside': 'Orilla del Weser', 'Beach': 'Playa', 'Snow': 'Nieve', 'Autumn leaves': 'Hojas de otoño', 'Desert': 'Desierto', 'Moon surface 🌙': 'Superficie lunar 🌙', 'Candy land 🍭': 'País de caramelos 🍭', 'Lava island 🌋': 'Isla de lava 🌋', 'Plaster': 'Revoque', 'Wooden boards': 'Tablas de madera', 'Bricks': 'Ladrillos', 'Half-timbered (like in Höxter)': 'Entramado (como en Höxter)', 'Log cabin': 'Troncos', 'Stone': 'Piedra', 'Glass (modern)': 'Cristal (moderno)', 'Rainbow stripes 🌈': 'Arcoíris 🌈', 'Gold 👑': 'Oro 👑', 'Cream': 'Crema', 'White': 'Blanco', 'Sky blue': 'Azul cielo', 'Mint': 'Menta', 'Rose': 'Rosa', 'Sunny yellow': 'Amarillo sol', 'Peach': 'Melocotón', 'Lilac': 'Lila', 'Stone grey': 'Gris piedra', 'Barn red': 'Rojo granero', 'Navy': 'Azul marino', 'Black': 'Negro', 'Neon green ⚡': 'Verde neón ⚡', 'Gable roof': 'Tejado a dos aguas', 'Hip roof': 'Tejado a cuatro aguas', 'Flat roof': 'Tejado plano', 'Green roof (garden on top)': 'Tejado verde (con jardín)', 'Thatched roof': 'Tejado de paja', 'Pagoda roof': 'Tejado de pagoda', 'Tile red': 'Rojo teja', 'Brown': 'Marrón', 'Slate': 'Pizarra', 'Green': 'Verde', 'Blue': 'Azul', 'Purple': 'Morado', 'Pink': 'Rosa chicle', 'Gold ✨': 'Oro ✨', 'Classic windows': 'Ventanas clásicas', 'Windows with shutters': 'Ventanas con contraventanas', 'Round windows': 'Ventanas redondas', 'Arched windows': 'Ventanas en arco', 'Panorama windows': 'Ventanas panorámicas', 'Stained glass': 'Vidrieras', 'Heart windows 💖': 'Ventanas de corazón 💖', 'Wooden door': 'Puerta de madera', 'Red door': 'Puerta roja', 'Blue door': 'Puerta azul', 'Arched door': 'Puerta en arco', 'Glass door': 'Puerta de cristal', 'Castle gate': 'Portón de castillo', 'Spaceship hatch 🚀': 'Escotilla espacial 🚀', 'Nothing': 'Nada', 'Chimney with smoke': 'Chimenea con humo', 'Solar panels': 'Placas solares', 'Satellite dish': 'Antena parabólica', 'Flag': 'Bandera', 'Weather rooster': 'Veleta de gallo', 'Wind turbine': 'Molino eólico', 'Christmas lights 🎄': 'Luces de Navidad 🎄', 'Telescope': 'Telescopio', 'Helicopter pad 🚁': 'Helipuerto 🚁', 'No fence': 'Sin valla', 'White picket fence': 'Valla blanca', 'Wooden fence': 'Valla de madera', 'Hedge': 'Seto', 'Stone wall': 'Muro de piedra', 'Fairy lights ✨': 'Guirnalda de luces ✨', 'Empty': 'Vacío', 'Oak tree': 'Roble', 'Pine tree': 'Pino', 'Apple tree': 'Manzano', 'Flower bed': 'Flores', 'Vegetable patch': 'Huerto', 'Garden bench': 'Banco', 'Barbecue': 'Barbacoa', 'Doghouse': 'Caseta de perro', 'Garden gnomes': 'Enanitos de jardín', 'Trampoline': 'Cama elástica', 'Swing set': 'Columpio', 'Pond with ducks': 'Estanque con patos', 'Family car': 'Coche familiar', 'Swimming pool': 'Piscina', 'Weser boat': 'Barco del Weser', 'Mini Corvey (Höxter)': 'Mini Corvey (Höxter)', 'Fountain': 'Fuente', 'Christmas tree 🎄': 'Árbol de Navidad 🎄', 'Snowman ⛄': 'Muñeco de nieve ⛄', 'Pumpkins 🎃': 'Calabazas 🎃', 'Easter eggs 🐣': 'Huevos de Pascua 🐣', 'Dinosaur statue 🦖': 'Estatua de dinosaurio 🦖', 'Landed UFO 🛸': 'OVNI aterrizado 🛸', 'Rocket 🚀': 'Cohete 🚀'}
 _miss = [h["name"] for h in H if h["name"] not in ES and not h.get("es")]
