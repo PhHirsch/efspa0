@@ -1,5 +1,4 @@
-/* Unidad 3 Bloque B – noch NICHT eingebunden (Kurs noch nicht so weit).
-   Zum Freischalten in index.html und boss.html nach vocab-u3.js einbinden. */
+/* Unidad 3 Bloque B, freigeschaltet am 25.12.2026. Immer direkt nach vocab-u3.js einbinden (index, boss, copy, arcade). */
 window.VOCAB = window.VOCAB || {};
 VOCAB["u3"].sections.push(
   { id: "boss-u3-b1", part: "Bloque B", title: "El paseo", pages: "p. 207 (el paseo – aquí)", boss: "tornado", bossName: "El Guía Perdido",
