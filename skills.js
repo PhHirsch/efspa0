@@ -2,7 +2,7 @@
    eintragen und Link + Name unter GAMES ergänzen. re = Muster für ids, die auch ohne Eintrag zählen. of = so viele Spiele geben den vollen Bonus. */
 window.SKILLS = [
   {k:"VOC", s:"VOCAB.", n:"Vocabulario", de:"Vokabeln", ids:["daily", "arcade-pong"], re:/^(boss-|copy-|daily$|review$)/, of:8},
-  {k:"VERBOS", s:"VERBOS", n:"Verbos", de:"Verben", ids:["pronombres", "verbos-cafe", "conjugador", "arcade-snake", "arcade-tor"]},
+  {k:"VERBOS", s:"VERBOS", n:"Verbos", de:"Verben", ids:["pronombres", "verbos-cafe", "ir-camino", "conjugador", "arcade-snake", "arcade-tor"]},
   {k:"SER/ESTAR", s:"SER/ESTAR", n:"ser · estar · hay", de:"ser, estar, hay", ids:["hay-estar", "estar", "ser-estar-hay", "ser-estar"]},
   {k:"ADJETIVOS", s:"ADJETIVOS", n:"Adjetivos", de:"Adjektive", ids:["adjetivos", "mucho-poco"]},
   {k:"POSESIVOS", s:"POSESIVOS", n:"mi · tu · su", de:"Possessivbegleiter", ids:["posesivos"]},
@@ -22,6 +22,7 @@ window.GAMES = {
   "conectores": ["sos-isla.html", "SOS desde una isla"],
   "hay-estar": ["mision-barrio.html", "Misión Barrio"],
   "mucho-poco": ["simbarrio.html", "SimBarrio"],
+  "ir-camino": ["gymkhana-madrid.html", "Gymkhana por Madrid"],
   "adjetivos": ["reformas-locas.html", "¡Reformas Locas!"],
   "verbos-cafe": ["cafe-robot.html", "Café Robot"],
   "estar": ["donde-esta-pelusa.html", "¿Dónde está Pelusa?"],
