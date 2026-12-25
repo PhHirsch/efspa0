@@ -19,6 +19,9 @@ const sp=ss.getSheetByName("Spieler");sp.d[1][1]="1234";sp.d[2][1]="0456";sp.d[1
 if(process.env.SEED){const er=ss.getSheetByName("Ergebnisse");const D=k=>new Date(Date.now()-k*864e5);
  er.appendRow([D(3),1,"numeros",0,3,40,1,600,40]);er.appendRow([D(2),1,"posesivos",2,3,40,1,600,45]);er.appendRow([D(1),1,"daily",1,3,15,1,100,10]);
  for(let i=0;i<300;i++)er.appendRow([D(5+i%20),2+(i%20),"hay-estar",1,3,40,1,500,20]);}
+if(process.env.SEED){const cat=JSON.parse(fs.readFileSync('catalog.json','utf8')),shop=JSON.parse(fs.readFileSync('../shop.json','utf8')).house;let q=7;const R=n=>(q=(q*16807)%2147483647)%n,pk=a=>a[R(a.length)];
+ for(let i=2;i<25;i++){const e={},h={};["skin","eyes","hairstyle","haircolor","top","hat","glasses"].forEach(s=>e[s]=pk(cat.filter(c=>c.slot===s)).id);Object.keys(shop.default).forEach(s=>{const f=s.startsWith("yard")?"yard":s.startsWith("roofx")?"roofx":s;h[s]=pk(Object.keys(shop.items).filter(k=>shop.items[k][0]===f))});const r=sp.d[i];while(r.length<12)r.push("");r[4]=JSON.stringify(e);r[9]=JSON.stringify(h);const er=ss.getSheetByName("Ergebnisse"),G=["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w"];for(let k=0;k<i;k++)er.appendRow([new Date(Date.now()-9e8),i,"spiel-"+G[k],1,3,40,1,100,20]);}
+ sp.d[1][10]=JSON.stringify(["la mudanza","el ruido","el armario"]);}
 http.createServer((req,res)=>{let b="";req.on("data",c=>b+=c);req.on("end",()=>{
  res.setHeader("Access-Control-Allow-Origin","*");
  if(req.method==="POST"){const o=ctx.doPost({postData:{contents:b}});res.end(o.t)}

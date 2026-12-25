@@ -1,4 +1,12 @@
   function myAvatar() { const s = getSession(); return avatarSVG(s && s.state ? s.state.equipped : null); }
   window.E8 = { trackOpen: trackOpen, CATALOG: CATALOG, SLOTS: SLOTS, TABS: TABS, SLOTNAME: SLOTNAME, DEFAULT: DEFAULT, LEVEL_XP: LEVEL_XP, getSession: getSession, login: login, setPin: setPin, logout: logout, call: call, api: api, errText: errText, reportInto: reportInto, avatarSVG: avatarSVG, myAvatar: myAvatar, clean: clean, rarity: rarity, inSeason: inSeason, levelInfo: levelInfo, item: id => byId[id], ACTIVE_UNITS: ACTIVE_UNITS, available: i => !i.unit || ACTIVE_UNITS.indexOf(i.unit) >= 0, online: () => !!API_URL && API_URL.indexOf("/*") !== 0, flushQueue: flushQueue, confetti: confettiFx, LEVEL_NAMES: LEVEL_NAMES, pending: () => { const s = getSession(); return qGet().filter(x => !s || x.nr === s.nr).length; } };
   if (getSession()) setTimeout(flushQueue, 1500);
+  /* Wer aus der 3D-Stadt kommt, findet auf jeder Seite den Weg zurück */
+  try {
+    const o = JSON.parse(sessionStorage.getItem("stadt-ort"));
+    if (o && Date.now() - o[3] < 36e5 && !/ciudad\.html$/.test(location.pathname)) document.addEventListener("DOMContentLoaded", () => {
+      const l = document.createElement("a"); l.href = "ciudad.html"; l.textContent = "← La ciudad"; l.title = "Zurück in die 3D-Stadt";
+      l.style.cssText = "position:fixed;left:10px;bottom:10px;z-index:80;background:#1f5fae;color:#fff;font:800 15px system-ui,sans-serif;padding:9px 14px;border-radius:12px;border:2px solid #fff;text-decoration:none"; document.body.appendChild(l);
+    });
+  } catch (e) {}
 })();
