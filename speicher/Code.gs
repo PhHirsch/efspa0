@@ -348,13 +348,7 @@ function result(p, d) {
   p.sh.getRange(p.row, C.MUENZEN + 1).setValue(coins);
   p.v[C.MUENZEN] = coins;
   const wrong = cleanList(d.wrong), fixed = cleanList(d.fixed);
-  if (wrong.length || fixed.length) {
-    let list = reviewOf(p.v).filter(w => fixed.indexOf(w) < 0 && wrong.indexOf(w) < 0).concat(wrong);
-    list = list.slice(-80);
-    p.sh.getRange(1, C.FEHLER + 1).setValue("Fehler-Kiste");
-    p.sh.getRange(p.row, C.FEHLER + 1).setValue(JSON.stringify(list));
-    p.v[C.FEHLER] = JSON.stringify(list);
-  }
+  setBox(p, wrong, fixed);
   let retoNew = false;
   const rt = retosOf(p, allResults().filter(r => String(r[1]) === String(p.v[C.NR])));
   if (!rt.claimed && rt.list.every(r => r.done)) {
@@ -621,8 +615,31 @@ function ciudadSave(p, d) {
   }
   if (x.caso !== undefined) { const t = JSON.stringify(x.caso); if (t.length > 900) return { ok: false, error: "bad" }; e.caso = JSON.parse(t); }
   if (x.leido !== undefined) e.leido = String(x.leido).slice(0, 20);
+  if (x.rol) e.rol = rolPruef(e.rol || {}, x.rol);
+  if (x.fix || x.wrong) setBox(p, cleanList(x.wrong), cleanList(x.fix));
   setCiudad(p, e);
   return { ok: true, state: state(p) };
+}
+/** Rollenspiel in der Stadt: e = Erfahrung je Skill, h = Ausrüstung, a = angelegt, t = offene Truhen, s = Siege, c = Churros,
+    w = Schritt im Einstieg, d = Brief gelesen, f = eigene Fehler, b = geklaute Münzen je Mancha. Erfahrung sinkt nie. */
+const ROL_SK = ["ver", "pal", "gra", "fra", "com", "val"], ROL_G = ["lanza", "sarten", "farol", "gancho", "espada", "olla", "capa", "bumeran", "gazpacho"], ROL_MAX = 800;
+function rolPruef(alt, q) {
+  const Z = (x, m) => Math.max(0, Math.min(m, Math.floor(Number(x) || 0))), o = { e: {}, h: [], a: {}, t: [], f: {}, b: {} }, ae = alt.e || {}, qe = q.e || {};
+  ROL_SK.forEach(k => { const v = Z(ae[k], 1e6); o.e[k] = Math.max(v, Math.min(v + ROL_MAX, Z(qe[k], 1e6))); });
+  o.h = ROL_G.filter(k => (alt.h || []).concat(Array.isArray(q.h) ? q.h : []).indexOf(k) >= 0);
+  ["hand", "schutz", "werk"].forEach(k => { const g = String((q.a || {})[k] || ""); if (o.h.indexOf(g) >= 0) o.a[k] = g; });
+  for (let i = 0; i < 30; i++) if ((alt.t || []).concat(Array.isArray(q.t) ? q.t : []).indexOf(i) >= 0) o.t.push(i);
+  o.s = Math.max(Z(alt.s, 1e5), Z(q.s, 1e5)); o.c = Z(q.c, 5); o.w = Math.max(Z(alt.w, 20), Z(q.w, 20)); o.d = alt.d || q.d ? 1 : 0;
+  Object.keys(q.f || {}).filter(k => /^[a-z]{3}\d{1,3}$/.test(k)).slice(0, 60).forEach(k => { o.f[k] = Z(q.f[k], 3); });
+  Object.keys(q.b || {}).filter(k => /^\d{1,2}$/.test(k)).slice(0, 12).forEach(k => { o.b[k] = Z(q.b[k], 10); });
+  return o;
+}
+function setBox(p, wrong, fixed) {
+  if (!wrong.length && !fixed.length) return;
+  const list = reviewOf(p.v).filter(w => fixed.indexOf(w) < 0 && wrong.indexOf(w) < 0).concat(wrong).slice(-80);
+  p.sh.getRange(1, C.FEHLER + 1).setValue("Fehler-Kiste");
+  p.sh.getRange(p.row, C.FEHLER + 1).setValue(JSON.stringify(list));
+  p.v[C.FEHLER] = JSON.stringify(list);
 }
 function ciudadBuy(p, d) {
   const n = String(d.item || ""), pr = CITEMS[n], e = ciudadOf(p.v); e.o = e.o || [];
