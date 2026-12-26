@@ -147,11 +147,14 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
 <script src="vocab-u1.js?v=1"></script><script src="vocab-u2.js?v=1"></script><script src="vocab-u3.js?v=11"></script><script src="vocab-u3b.js?v=1"></script>
 <script src="arcade-data.js?v=1"></script><script src="ciudad-misiones.js?v=3"></script>
 <script>
-/* Erst die Daten holen, dann die Stadt bauen. Ohne Anmeldung geht es zur Startseite. */
-(async () => {
+/* Erst die Daten holen, dann die Stadt bauen. Ohne Anmeldung geht es zur Startseite. Klappt etwas nicht, steht das auf dem Bildschirm. */
+function ladeFehler(t) { const L = document.getElementById("load"); if (!L || L.querySelector("button")) return; L.innerHTML = '<span style="display:block;margin:0 auto 14px;max-width:620px;padding:0 16px;font-size:22px"></span><button onclick="location.reload()">Noch einmal versuchen</button> <button onclick="location.href=\'./\'">Zur Startseite</button>'; L.firstChild.textContent = t; }
+(async () => { try {
   const se = E8.getSession(), L = document.getElementById("load"), lade = u => new Promise((ok, no) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = no; document.body.append(s); });
   if (!se) { location.replace("./"); return; }
+  const lahm = setTimeout(() => ladeFehler("Der Server antwortet gerade nicht. Prüfe die Internetverbindung."), 45000), malen = () => new Promise(ok => { requestAnimationFrame(() => setTimeout(ok, 30)); setTimeout(ok, 400); }); L.textContent = "Deine Daten werden geholt …";
   const [a, b, c] = await Promise.all([E8.call("login"), E8.api("houses"), fetch("shop.json").then(r => r.json()).catch(() => null), lade("three.min.js").catch(() => 0), lade("house.js?v=19").catch(() => 0)]);
+  clearTimeout(lahm); if (L.querySelector("button")) return; L.textContent = "Die Stadt wird gebaut …";
   const s = E8.getSession(); if (!s) { location.replace("./"); return; }
   if (!["29", "30"].includes(String(s.state.nr)) && !window.CIUDAD_OFFEN) { location.replace("./"); return; }
   if (!window.THREE) { L.textContent = "Keine Verbindung. Lade die Seite neu."; return; }
@@ -163,7 +166,7 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
   MISSIONEN.liste.filter(m => m.pre).forEach(m => { const B = Object.values(VOCAB).flatMap(u => u.sections).filter(x => x.id.indexOf(m.pre) === 0), nx = B.find(x => !sterne[x.id]) || B[0]; if (nx) m.f = "boss.html?id=" + nx.id; m.stand = B.every(x => sterne[x.id]) ? Math.min(...B.map(x => sterne[x.id])) : 0; });
   })();
   if (s.state.teacher) document.getElementById("kmtest").hidden = false;
-  await lade("ciudad.js?v=13");
-})();
+  await malen(); await lade("ciudad.js?v=14"); setTimeout(() => ladeFehler("Die Stadt lässt sich auf diesem Gerät nicht aufbauen. Vielleicht ist der Browser zu alt."), 60000);
+ } catch (e) { ladeFehler("Die Stadt konnte nicht geladen werden. (" + String((e && e.message) || "Netzwerk").slice(0, 120) + ")"); } })();
 </script>
 </body></html>
