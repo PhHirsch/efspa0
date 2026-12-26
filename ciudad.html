@@ -156,7 +156,6 @@ function ladeFehler(t) { const L = document.getElementById("load"); if (!L || L.
   const [a, b, c] = await Promise.all([E8.call("login"), E8.api("houses"), fetch("shop.json").then(r => r.json()).catch(() => null), lade("three.min.js").catch(() => 0), lade("house.js?v=19").catch(() => 0)]);
   clearTimeout(lahm); if (L.querySelector("button")) return; L.textContent = "Die Stadt wird gebaut …";
   const s = E8.getSession(); if (!s) { location.replace("./"); return; }
-  if (!["29", "30"].includes(String(s.state.nr)) && !window.CIUDAD_OFFEN) { location.replace("./"); return; }
   if (!window.THREE) { L.textContent = "Keine Verbindung. Lade die Seite neu."; return; }
   window.HAUSTEILE = Object.fromEntries(((window.HOUSE && (HOUSE.CATALOG || HOUSE.ITEMS)) || []).map(x => [x.id, x]));
   window.ECHT = { alt: s, houses: (b.ok && b.houses) || [], offline: !a.ok };
