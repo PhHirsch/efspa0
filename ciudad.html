@@ -149,7 +149,7 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
   MISSIONEN.liste.forEach(m => { const k = m.id || ids[m.f]; m.stand = k ? Math.max(sterne[k] || 0, sterne[k + "-dificil"] || 0) : Object.keys(sterne).filter(g => g.indexOf(m.pre || "-") === 0).reduce((x, g) => Math.max(x, sterne[g]), 0); });
   MISSIONEN.liste.filter(m => m.pre).forEach(m => { const B = Object.values(VOCAB).flatMap(u => u.sections).filter(x => x.id.indexOf(m.pre) === 0), nx = B.find(x => !sterne[x.id]) || B[0]; if (nx) m.f = "boss.html?id=" + nx.id; m.stand = B.every(x => sterne[x.id]) ? Math.min(...B.map(x => sterne[x.id])) : 0; });
   if (s.state.teacher) document.getElementById("kmtest").hidden = false;
-  await lade("ciudad.js?v=8");
+  await lade("ciudad.js?v=9");
 })();
 </script>
 </body></html>
