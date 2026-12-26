@@ -130,6 +130,18 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
 @media(max-width:760px){#sprung{bottom:84px}}@media(max-width:480px){#opt{gap:4px!important}#opt>button{padding:0 6px;font-size:12px;flex:0 0 auto}}
 </style>
 <div id="mbar" hidden><span id="mb-n"></span><span id="mb-h"></span><div class="kbar"><i id="mb-i"></i></div><span id="mb-s"></span></div><div id="sprung"><button id="sprintb" aria-pressed="false" hidden>Sprint</button><button id="jumpb">Springen</button></div>
+<style>
+#spiel{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:auto 1fr;background:#5f4029;padding:0 10px 10px}
+#spielk{display:flex;align-items:center;gap:12px;min-height:54px;padding:5px 2px;color:#fff6e4;background:repeating-linear-gradient(90deg,#0000 0 118px,rgba(30,15,8,.35) 118px 120px)}
+#spielk img{width:38px;height:38px}#spielt{font:400 23px/1.1 "Lilita One",Nunito,sans-serif;display:block}#spielo{font-size:14px;color:#f3dcb4;display:block}#spielk div{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#spielzu{background:#ffc93c;box-shadow:0 4px 0 #a87a12;white-space:nowrap}#spielf{width:100%;height:100%;border:0;border-radius:10px;background:#2b1a2e;display:block}
+#tore{position:fixed;inset:0;z-index:30;overflow:hidden}#tore i{position:absolute;top:0;bottom:0;width:50.2%;transition:transform .5s cubic-bezier(.5,0,.3,1);background:linear-gradient(#0000 13%,#3a3a46 13% 17%,#0000 17% 83%,#3a3a46 83% 87%,#0000 87%),repeating-linear-gradient(90deg,#6f4b30 0 88px,#3f2818 88px 92px,#7a5436 92px 176px,#3f2818 176px 180px)}
+#tore i:nth-child(1){left:0;transform:translateX(-101%);box-shadow:inset -8px 0 0 #3f2818}#tore i:nth-child(2){right:0;transform:translateX(101%);box-shadow:inset 8px 0 0 #3f2818}#tore.zu i{transform:none}
+#tore p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.7);opacity:0;transition:.25s .3s;margin:0;background:#e8cf9a;color:#4a2614;border:5px solid #7a4a2a;border-radius:16px;padding:16px 28px;font:400 clamp(24px,4vw,38px)/1.1 "Lilita One",Nunito,sans-serif;text-align:center;max-width:86vw}#tore.zu p{transform:translate(-50%,-50%);opacity:1}#tore p img{display:block;width:74px;height:74px;margin:0 auto 6px}
+@media(max-width:760px),(max-height:500px){#spiel{padding:0}#spielk{min-height:46px;padding:2px 8px}#spielk img,#spielo{display:none}#spielt{font-size:18px}#spielzu{min-height:38px;font-size:14px;padding:0 11px}#spielf{border-radius:0}}
+</style>
+<div id="spiel" role="dialog" aria-labelledby="spielt" hidden><div id="spielk"><img src="logo.svg" alt=""><div><b id="spielt"></b><span id="spielo"></span></div><button id="spielzu">Zurück in die Stadt</button></div></div>
+<div id="tore" hidden aria-hidden="true"><i></i><i></i><p><img src="logo.svg" alt=""><span id="tort"></span></p></div>
 <script src="game.js?v=23"></script>
 <script src="skills.js?v=3"></script>
 <script src="vocab-u1.js?v=1"></script><script src="vocab-u2.js?v=1"></script><script src="vocab-u3.js?v=11"></script><script src="vocab-u3b.js?v=1"></script>
@@ -145,11 +157,13 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
   if (!window.THREE) { L.textContent = "Keine Verbindung. Lade die Seite neu."; return; }
   window.HAUSTEILE = Object.fromEntries(((window.HOUSE && (HOUSE.CATALOG || HOUSE.ITEMS)) || []).map(x => [x.id, x]));
   window.ECHT = { alt: s, houses: (b.ok && b.houses) || [], offline: !a.ok };
-  const sterne = s.state.stars || {}, ids = {}; Object.keys(GAMES).forEach(k => ids[GAMES[k][0]] = k);
+  (window.missionStand = () => {
+  const sterne = (E8.getSession() || s).state.stars || {}, ids = {}; Object.keys(GAMES).forEach(k => ids[GAMES[k][0]] = k);
   MISSIONEN.liste.forEach(m => { const k = m.id || ids[m.f]; m.stand = k ? Math.max(sterne[k] || 0, sterne[k + "-dificil"] || 0) : Object.keys(sterne).filter(g => g.indexOf(m.pre || "-") === 0).reduce((x, g) => Math.max(x, sterne[g]), 0); });
   MISSIONEN.liste.filter(m => m.pre).forEach(m => { const B = Object.values(VOCAB).flatMap(u => u.sections).filter(x => x.id.indexOf(m.pre) === 0), nx = B.find(x => !sterne[x.id]) || B[0]; if (nx) m.f = "boss.html?id=" + nx.id; m.stand = B.every(x => sterne[x.id]) ? Math.min(...B.map(x => sterne[x.id])) : 0; });
+  })();
   if (s.state.teacher) document.getElementById("kmtest").hidden = false;
-  await lade("ciudad.js?v=11");
+  await lade("ciudad.js?v=12");
 })();
 </script>
 </body></html>
