@@ -145,7 +145,7 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
 <script src="game.js?v=23"></script>
 <script src="skills.js?v=3"></script>
 <script src="vocab-u1.js?v=1"></script><script src="vocab-u2.js?v=1"></script><script src="vocab-u3.js?v=11"></script><script src="vocab-u3b.js?v=1"></script>
-<script src="arcade-data.js?v=1"></script><script src="ciudad-misiones.js?v=2"></script>
+<script src="arcade-data.js?v=1"></script><script src="ciudad-misiones.js?v=3"></script>
 <script>
 /* Erst die Daten holen, dann die Stadt bauen. Ohne Anmeldung geht es zur Startseite. */
 (async () => {
@@ -163,7 +163,7 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
   MISSIONEN.liste.filter(m => m.pre).forEach(m => { const B = Object.values(VOCAB).flatMap(u => u.sections).filter(x => x.id.indexOf(m.pre) === 0), nx = B.find(x => !sterne[x.id]) || B[0]; if (nx) m.f = "boss.html?id=" + nx.id; m.stand = B.every(x => sterne[x.id]) ? Math.min(...B.map(x => sterne[x.id])) : 0; });
   })();
   if (s.state.teacher) document.getElementById("kmtest").hidden = false;
-  await lade("ciudad.js?v=12");
+  await lade("ciudad.js?v=13");
 })();
 </script>
 </body></html>

@@ -5,7 +5,7 @@ window.MISSIONEN = {
     { u: 3, n: "El Duende de las Erratas", t: "Encontrar errores · repaso", f: "erratas.html", ort: "Quiosco", p: [7.9, 5], stand: 0, i: "Im Zeitungskiosk hat ein Kobold die Artikel verdreht. Finde alle Fehler, bevor gedruckt wird." },
     { u: 3, n: "¿Dónde está Pelusa?", t: "estar · ¿dónde?", f: "donde-esta-pelusa.html", ort: "Doña Carmen am Brunnen", p: [-3.6, 6.6], stand: 0, i: "Die Katze ist verschwunden. Such sie mit encima de, debajo de und Co." },
     { u: 3, n: "Agencia Ciervo", t: "ser · estar · hay", f: "agencia-ciervo.html", ort: "Agencia Ciervo, Calle de Olavide", p: [-12, -35.6], stand: 0, i: "Du arbeitest im Maklerbüro und vermietest vier Wohnungen." },
-    { u: 3, n: "¡Reformas Locas!", t: "Los adjetivos", f: "reformas-locas.html", ort: "Haus mit Gerüst, Calle de Olavide", p: [12, -35.2], stand: 2, i: "Renoviere eine Wohnung in neun Kapiteln, nur mit richtigen Adjektiven." },
+    { u: 3, n: "¡Reformas Locas!", t: "Los adjetivos", f: "reformas-locas.html", ort: "Haus „¡Reformas Locas!“, Calle de Olavide", p: [12, -35.2], stand: 2, i: "Renoviere eine Wohnung in neun Kapiteln, nur mit richtigen Adjektiven." },
     { u: 3, n: "SimBarrio", t: "mucho / poco · la ciudad", f: "simbarrio.html", ort: "Ayuntamiento", p: [29.5, -17.4], stand: 3, i: "Im Rathaus planst du ein neues Viertel." },
     { u: 3, n: "Misión Barrio", t: "hay · está / están", f: "mision-barrio.html", ort: "Oficina de turismo", p: [16.4, 3], stand: 3, i: "Entdecke Chamberí und finde das Café Azul." },
     { u: 3, n: "Café Robot", t: "Verbos en presente", f: "cafe-robot.html", ort: "Cafetería Sol", p: [-16, -17.4], stand: 2, i: "Repariere den Kellner-Roboter mit den richtigen Verbformen." },
